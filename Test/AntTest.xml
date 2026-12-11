@@ -4,7 +4,7 @@
 Set the default target to whatever is the highest number TestLaunch# target.
 Copy TestLaunch# target and change copy commands, and depends to previous TestLaunch# for a new TestLaunch
 -->
-<project name="Janel-Test" default="TestLaunch051" xmlns:if="ant:if" xmlns:unless="ant:unless">
+<project name="Janel-Test" default="TestLaunch052" xmlns:if="ant:if" xmlns:unless="ant:unless">
 
 	<mkdir dir="C:\Test"/>
 	<mkdir dir="C:\Temp"/>
@@ -666,6 +666,18 @@ Copy TestLaunch# target and change copy commands, and depends to previous TestLa
 		<echo>Windows:</echo>
 		<copy file="TestLaunch/TestWindows051.lap" tofile="TestLaunch/TestWindows.lap" overwrite="true" />
 		<exec unless:true="${headless}" executable="TestLaunch/TestWindows.exe" dir="TestLaunch">
+		</exec>
+	</target>
+
+	<target name="TestLaunch052" depends="TestLaunch051">
+		<echo>JVM option precedence across LAP, includes and command line:</echo>
+		<copy file="TestLaunch/TestConsole052.lap" tofile="TestLaunch/TestConsole.lap" overwrite="true" />
+		<exec executable="TestLaunch/TestConsole.exe" dir="TestLaunch" failonerror="true">
+			<arg value="-Xmx192M" />
+			<arg value="192M" />
+		</exec>
+		<exec executable="TestLaunch/TestConsole.exe" dir="TestLaunch" failonerror="true">
+			<arg value="128M" />
 		</exec>
 	</target>
 

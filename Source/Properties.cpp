@@ -495,7 +495,7 @@ bool Properties::getAllowJvmOptions()
 	return false;
 }
 
-void Properties::setSystemPropertyProcessId(const tstring& property)
+void Properties::setSystemPropertyProcessId(const tstring& property, vector<tstring>& javaOptions)
 {
 	if( LocalUtilities::convertToBoolean(property) )
 	{
@@ -503,7 +503,7 @@ void Properties::setSystemPropertyProcessId(const tstring& property)
 		
 		TCHAR systemProp[100];
 		_stprintf_s( systemProp, _T("-Dprocess.id=%u"), processId);
-		addJavaSystemProperty(systemProp);
+		javaOptions.push_back(systemProp);
 	}
 }
 

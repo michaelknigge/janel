@@ -158,7 +158,7 @@ public:
 	tstring& getLibraryPath();
 	bool isLibrarypathSystemProperty(const tstring& property);
 
-	void setSystemPropertyProcessId(const tstring& property);
+	void setSystemPropertyProcessId(const tstring& property, std::vector<tstring>& javaOptions);
 	
 	void setSplash(const tstring& property);
 	tstring& getSplash();
