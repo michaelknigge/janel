@@ -53,6 +53,11 @@ tstring& PropertyFileEntry::getValue()
 	return m_value;
 }
 
+vector<tstring>& PropertyFileEntry::getJavaOptions()
+{
+	return m_javaOptions;
+}
+
 void PropertyFileEntry::setValue(const tstring& value)
 {
 	m_value = value;

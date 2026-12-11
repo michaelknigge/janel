@@ -42,7 +42,7 @@ public:
 
 	tstring& getPropertiesFileName();	
 	void loadPropertiesFromDefaultFile();
-	void loadPropertiesFromFile(const tstring& fileName, const bool isOptionalFile);
+	void loadPropertiesFromFile(const tstring& fileName, const bool isOptionalFile, std::vector<tstring>& javaOptions);
 
 	static const char LINE_CONTINUATION_CARET;
 };

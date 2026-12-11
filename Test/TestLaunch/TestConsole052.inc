@@ -1,0 +1,2 @@
+-Xmx128M
+-Dinclude.order=included

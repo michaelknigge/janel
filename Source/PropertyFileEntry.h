@@ -7,6 +7,7 @@
 #define _JANEL_PROPERTYFILEENTRY_H_INCLUDED_
 
 #include <string>
+#include <vector>
 
 class PropertyFileEntry  
 {
@@ -15,6 +16,7 @@ private:
 	tstring m_text;
 	tstring m_name;
 	tstring m_value;
+	std::vector<tstring> m_javaOptions;
 
 public:
 	PropertyFileEntry();
@@ -28,6 +30,7 @@ public:
 	tstring& getName();	
 	void setValue(const tstring& value);
 	tstring& getValue();	
+	std::vector<tstring>& getJavaOptions();
 
 };
 

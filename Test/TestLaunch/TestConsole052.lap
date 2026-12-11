@@ -1,0 +1,7 @@
+-Djava.class.path=dist\TestLaunch.jar
+janel.main.class=testpackage.TestLaunch052
+janel.allow.jvm.options=true
+-Xmx256M
+-Dinclude.order=before
+janel.include.file=${SELF_HOME}\TestConsole052.inc
+-Dinclude.order=after

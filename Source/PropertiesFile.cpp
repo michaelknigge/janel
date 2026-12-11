@@ -63,7 +63,7 @@ tstring& PropertiesFile::getPropertiesFileName()
 void PropertiesFile::loadPropertiesFromDefaultFile()
 {
 	DEBUG_SHOW(_T("loadPropertiesFromDefaultFile"));
-	loadPropertiesFromFile(getPropertiesFileName(), false);
+	loadPropertiesFromFile(getPropertiesFileName(), false, m_pProperties->getJavaSystemProperties());
 }
 
 // remove comments and blanks from properties
@@ -74,7 +74,7 @@ void PropertiesFile::loadPropertiesFromDefaultFile()
 // then get the best JVM
 // then process custom properties with late variables
 // then process non-custom properties with late variables
-void PropertiesFile::loadPropertiesFromFile(const tstring& name, const bool isOptionalFile)
+void PropertiesFile::loadPropertiesFromFile(const tstring& name, const bool isOptionalFile, vector<tstring>& javaOptions)
 {
 	try
 	{
@@ -124,6 +124,14 @@ void PropertiesFile::loadPropertiesFromFile(const tstring& name, const bool isOp
 
 		// then process non-custom properties with late PropertyValueVariables
 		processNonCustomProps_WithLatePropertyValueVars(propsFromFile, propertyValueVars);
+
+		// Preserve file order for JVM options, including options from nested files at each include line.
+		for (PropertyFileEntry* pPropFileEntry : propsFromFile)
+		{
+			const vector<tstring>& entryOptions = pPropFileEntry->getJavaOptions();
+			javaOptions.insert(javaOptions.end(), entryOptions.begin(), entryOptions.end());
+			delete pPropFileEntry;
+		}
 	}
 	catch(tstring& se)
 	{
@@ -418,7 +426,7 @@ void PropertiesFile::processProperty(PropertyFileEntry* pPropFileEntry)
 		// isJavaSystemProperty
 		if( m_pProperties->isJavaSystemProperty( strProperty ) )
 		{
-			m_pProperties->addJavaSystemProperty( strProperty );
+			pPropFileEntry->getJavaOptions().push_back(strProperty);
 		}
 		// MAIN_CLASS
 		else if( propertyName.compare(PropertiesCustom::MAIN_CLASS) == 0 )
@@ -534,7 +542,7 @@ void PropertiesFile::processProperty(PropertyFileEntry* pPropFileEntry)
 		// SYSPROP_PROCESS_ID
 		else if ( propertyName.compare(PropertiesCustom::SYSPROP_PROCESS_ID) == 0 )
 		{
-			m_pProperties->setSystemPropertyProcessId(propertyValue);
+			m_pProperties->setSystemPropertyProcessId(propertyValue, pPropFileEntry->getJavaOptions());
 		}
 		// SPLASH
 		else if ( propertyName.compare(PropertiesCustom::SPLASH) == 0 )
@@ -612,7 +620,7 @@ void PropertiesFile::processProperty(PropertyFileEntry* pPropFileEntry)
 		else if (propertyName.compare(PropertiesCustom::INCLUDE_FILE) == 0)
 		{
 			DEBUG_SHOW(tstring(_T("loadPropertiesFromFile (due to include): ")) + tstring(propertyValue));
-			loadPropertiesFromFile(propertyValue, true);
+			loadPropertiesFromFile(propertyValue, true, pPropFileEntry->getJavaOptions());
 		}
 
 		// put other property checks here
